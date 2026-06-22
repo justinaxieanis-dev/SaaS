@@ -1,0 +1,1476 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lumina — Intelligent SaaS Platform</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --blue: #3B82F6;
+    --blue-light: #60A5FA;
+    --blue-dark: #1D4ED8;
+    --blue-pale: #EFF6FF;
+    --blue-mid: #BFDBFE;
+    --white: #FFFFFF;
+    --off-white: #F8FAFF;
+    --text-primary: #0F172A;
+    --text-secondary: #475569;
+    --text-muted: #94A3B8;
+    --border: rgba(59,130,246,0.15);
+    --glass-bg: rgba(255,255,255,0.7);
+    --glass-border: rgba(255,255,255,0.5);
+    --glass-shadow: 0 8px 32px rgba(59,130,246,0.08);
+    --radius: 16px;
+    --radius-sm: 10px;
+    --transition: 0.25s cubic-bezier(0.4,0,0.2,1);
+  }
+
+html, body {
+        width: 100%;
+        max-width: 100%;
+        overflow-x: hidden;
+    }
+
+html { 
+    scroll-behavior: smooth; 
+    }
+
+body {
+  font-family: 'Inter', -apple-system, sans-serif;
+  background: var(--white);
+  color: var(--text-primary);
+  line-height: 1.6;
+}
+
+  /* ============ UTILITIES ============ */
+  .container { max-width: 1180px; margin: 0 auto; padding: 0 24px; }
+  .hidden { display: none !important; }
+  .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0,0,0,0); }
+
+  /* ============ BACKGROUND ============ */
+  /* ============ BACKGROUND ============ */
+  .page-bg {
+    position: fixed; inset: 0; z-index: -1;
+    background: linear-gradient(135deg, #F0F7FF 0%, #FFFFFF 40%, #EFF6FF 100%);
+    overflow: hidden; 
+  }
+  .page-bg::before {
+    content: '';
+    position: absolute;
+    top: -200px; right: -200px;
+    width: 700px; height: 700px;
+    background: radial-gradient(circle, rgba(59,130,246,0.08) 0%, transparent 70%);
+    border-radius: 50%;
+  }
+  .page-bg::after {
+    content: '';
+    position: absolute;
+    bottom: -200px; left: -100px;
+    width: 500px; height: 500px;
+    background: radial-gradient(circle, rgba(96,165,250,0.06) 0%, transparent 70%);
+    border-radius: 50%;
+  }
+
+  /* ============ HEADER ============ */
+  header {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    padding: 0 24px;
+    transition: background var(--transition), box-shadow var(--transition);
+  }
+  header.scrolled {
+    background: rgba(255,255,255,0.85);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    box-shadow: 0 1px 0 rgba(59,130,246,0.1);
+  }
+  .header-inner {
+    max-width: 1180px; margin: 0 auto;
+    display: flex; align-items: center; justify-content: space-between;
+    height: 68px;
+  }
+  .logo {
+    display: flex; align-items: center; gap: 10px;
+    text-decoration: none; color: var(--text-primary);
+    font-weight: 700; font-size: 20px; letter-spacing: -0.5px;
+  }
+  .logo-mark {
+    width: 32px; height: 32px;
+    background: linear-gradient(135deg, var(--blue), var(--blue-light));
+    border-radius: 9px;
+    display: flex; align-items: center; justify-content: center;
+    box-shadow: 0 4px 12px rgba(59,130,246,0.3);
+  }
+  .logo-mark svg { width: 18px; height: 18px; fill: white; }
+  nav { display: flex; align-items: center; gap: 8px; }
+  .nav-link {
+    padding: 8px 16px; border-radius: 8px;
+    font-size: 14px; font-weight: 500; color: var(--text-secondary);
+    text-decoration: none; cursor: pointer;
+    transition: color var(--transition), background var(--transition);
+    border: none; background: none;
+  }
+  .nav-link:hover, .nav-link.active { color: var(--blue); background: var(--blue-pale); }
+  .nav-cta {
+    margin-left: 8px; padding: 9px 20px;
+    background: var(--blue); color: white;
+    border-radius: 10px; font-size: 14px; font-weight: 600;
+    text-decoration: none; cursor: pointer; border: none;
+    box-shadow: 0 4px 12px rgba(59,130,246,0.3);
+    transition: transform var(--transition), box-shadow var(--transition), background var(--transition);
+  }
+  .nav-cta:hover { background: var(--blue-dark); transform: translateY(-1px); box-shadow: 0 6px 20px rgba(59,130,246,0.4); }
+
+  /* Hamburger */
+  .hamburger {
+    display: none; flex-direction: column; gap: 5px; cursor: pointer;
+    padding: 8px; border: none; background: none; border-radius: 8px;
+    transition: background var(--transition);
+  }
+  .hamburger:hover { background: var(--blue-pale); }
+  .hamburger span {
+    display: block; width: 22px; height: 2px;
+    background: var(--text-primary); border-radius: 2px;
+    transition: transform 0.3s, opacity 0.3s;
+  }
+  .hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+  .hamburger.open span:nth-child(2) { opacity: 0; }
+  .hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+  .mobile-menu {
+    display: none; position: fixed;
+    top: 68px; left: 0; right: 0; z-index: 99;
+    background: rgba(255,255,255,0.95);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    padding: 16px 24px 24px;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.08);
+    border-bottom: 1px solid var(--border);
+    transform: translateY(-8px); opacity: 0;
+    transition: transform 0.3s, opacity 0.3s;
+  }
+  .mobile-menu.open { transform: translateY(0); opacity: 1; }
+  .mobile-menu .nav-link {
+    display: block; padding: 12px 16px;
+    font-size: 16px; width: 100%;
+    text-align: left; margin-bottom: 4px;
+  }
+  .mobile-menu .nav-cta {
+    display: block; text-align: center;
+    padding: 12px 20px; margin-top: 12px; width: 100%;
+  }
+
+  /* ============ PAGES ============ */
+  .page { display: none; min-height: 100vh; padding-top: 68px; }
+  .page.active { display: block; }
+
+  /* ============ HOME: HERO ============ */
+  .hero {
+    padding: 80px 0 100px;
+    position: relative; overflow: hidden;
+  }
+  .hero-inner {
+    display: grid; grid-template-columns: 1fr 1fr;
+    align-items: center; gap: 60px;
+  }
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 6px 14px; border-radius: 50px;
+    background: var(--blue-pale); border: 1px solid var(--blue-mid);
+    font-size: 13px; font-weight: 500; color: var(--blue-dark);
+    margin-bottom: 24px;
+  }
+  .hero-badge-dot {
+    width: 6px; height: 6px; border-radius: 50%;
+    background: var(--blue); animation: pulse 2s infinite;
+  }
+  @keyframes pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.6; transform: scale(0.85); }
+  }
+  .hero h1 {
+    font-size: clamp(38px, 5vw, 62px);
+    font-weight: 700; line-height: 1.1;
+    letter-spacing: -2px; color: var(--text-primary);
+    margin-bottom: 20px;
+  }
+  .hero h1 .accent {
+    background: linear-gradient(135deg, var(--blue), var(--blue-light));
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  .hero-desc {
+    font-size: 18px; color: var(--text-secondary);
+    line-height: 1.7; margin-bottom: 36px; max-width: 480px;
+  }
+  .hero-actions { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
+  .btn-primary {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 14px 28px; border-radius: 12px;
+    background: var(--blue); color: white;
+    font-size: 15px; font-weight: 600; text-decoration: none;
+    box-shadow: 0 6px 20px rgba(59,130,246,0.35);
+    transition: transform var(--transition), box-shadow var(--transition), background var(--transition);
+    cursor: pointer; border: none;
+  }
+  .btn-primary:hover { background: var(--blue-dark); transform: translateY(-2px); box-shadow: 0 10px 28px rgba(59,130,246,0.45); }
+  .btn-primary svg { width: 18px; height: 18px; }
+  .btn-secondary {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 14px 28px; border-radius: 12px;
+    background: white; color: var(--text-primary);
+    font-size: 15px; font-weight: 500; text-decoration: none;
+    border: 1.5px solid var(--border);
+    box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+    transition: transform var(--transition), border-color var(--transition), box-shadow var(--transition);
+    cursor: pointer;
+  }
+  .btn-secondary:hover { border-color: var(--blue); transform: translateY(-1px); box-shadow: 0 4px 16px rgba(59,130,246,0.12); }
+  .hero-stats {
+    display: flex; gap: 32px; margin-top: 40px;
+  }
+  .stat-item { }
+  .stat-num { font-size: 24px; font-weight: 700; color: var(--text-primary); letter-spacing: -0.5px; }
+  .stat-label { font-size: 13px; color: var(--text-muted); margin-top: 2px; }
+
+  /* Hero Visual — rotating images */
+  .hero-visual {
+    position: relative;
+    display: flex; align-items: center; justify-content: center;
+    height: 480px;
+  }
+  .orbit-container {
+    position: relative; width: 380px; height: 380px;
+  }
+  .orbit-ring {
+    position: absolute; inset: 0;
+    border-radius: 50%;
+    border: 1.5px dashed rgba(59,130,246,0.2);
+    animation: spin-ring 20s linear infinite;
+  }
+  @keyframes spin-ring { to { transform: rotate(360deg); } }
+  .orbit-center {
+    position: absolute;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    width: 200px; height: 200px;
+    background: var(--glass-bg);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid var(--glass-border);
+    border-radius: 28px;
+    box-shadow: 0 20px 60px rgba(59,130,246,0.15);
+    display: flex; align-items: center; justify-content: center;
+    overflow: hidden;
+  }
+  .orbit-images { position: relative; width: 100%; height: 100%; }
+  .orbit-img {
+    position: absolute; inset: 0;
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    gap: 10px; padding: 20px;
+    opacity: 0;
+    transform: scale(0.9) rotate(-10deg);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+  }
+  .orbit-img.visible {
+    opacity: 1;
+    transform: scale(1) rotate(0deg);
+  }
+  .orbit-img-icon {
+    width: 60px; height: 60px; border-radius: 16px;
+    display: flex; align-items: center; justify-content: center;
+    box-shadow: 0 8px 24px rgba(59,130,246,0.2);
+  }
+  .orbit-img-icon svg { width: 32px; height: 32px; }
+  .orbit-img-label {
+    font-size: 13px; font-weight: 600; color: var(--text-primary);
+    text-align: center;
+  }
+  .orbit-img-sub {
+    font-size: 11px; color: var(--text-muted); text-align: center;
+  }
+  /* Orbiting dots */
+  .orbit-dot {
+    position: absolute; width: 44px; height: 44px;
+    background: white; border-radius: 12px;
+    border: 1px solid rgba(59,130,246,0.15);
+    box-shadow: 0 4px 16px rgba(59,130,246,0.12);
+    display: flex; align-items: center; justify-content: center;
+    animation: orbit 12s linear infinite;
+  }
+  .orbit-dot:nth-child(2) { animation-delay: -3s; }
+  .orbit-dot:nth-child(3) { animation-delay: -6s; }
+  .orbit-dot:nth-child(4) { animation-delay: -9s; }
+  .orbit-dot svg { width: 20px; height: 20px; }
+  @keyframes orbit {
+    0% { transform: rotate(0deg) translateX(190px) rotate(0deg); }
+    100% { transform: rotate(360deg) translateX(190px) rotate(-360deg); }
+  }
+
+  /* ============ SECTION COMMONS ============ */
+  section { padding: 80px 0; }
+  .section-eyebrow {
+    font-size: 12px; font-weight: 600; letter-spacing: 1.5px;
+    text-transform: uppercase; color: var(--blue);
+    margin-bottom: 12px;
+  }
+  .section-title {
+    font-size: clamp(28px, 4vw, 44px);
+    font-weight: 700; letter-spacing: -1.5px; line-height: 1.15;
+    color: var(--text-primary); margin-bottom: 16px;
+  }
+  .section-desc {
+    font-size: 17px; color: var(--text-secondary);
+    line-height: 1.7; max-width: 540px;
+  }
+  .section-head { margin-bottom: 60px; }
+  .section-head.centered { text-align: center; }
+  .section-head.centered .section-desc { margin: 0 auto; }
+
+  /* ============ FEATURES CARDS ============ */
+  .features-section { background: transparent; }
+  .features-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px;
+  }
+  .feature-card {
+    background: var(--glass-bg);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid var(--glass-border);
+    border-radius: var(--radius);
+    padding: 32px;
+    box-shadow: var(--glass-shadow);
+    transition: transform var(--transition), box-shadow var(--transition), border-color var(--transition);
+  }
+  .feature-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 16px 48px rgba(59,130,246,0.14);
+    border-color: rgba(59,130,246,0.25);
+  }
+  .feature-icon {
+    width: 48px; height: 48px; border-radius: 14px;
+    background: linear-gradient(135deg, var(--blue-pale), #DBEAFE);
+    display: flex; align-items: center; justify-content: center;
+    margin-bottom: 20px; box-shadow: 0 4px 12px rgba(59,130,246,0.12);
+  }
+  .feature-icon svg { width: 24px; height: 24px; stroke: var(--blue); fill: none; stroke-width: 1.8; }
+  .feature-card h3 { font-size: 18px; font-weight: 600; color: var(--text-primary); margin-bottom: 10px; }
+  .feature-card p { font-size: 14px; color: var(--text-secondary); line-height: 1.65; }
+
+  /* ============ PREVIEW SECTION ============ */
+  .preview-section { background: var(--off-white); }
+  .preview-inner {
+    display: grid; grid-template-columns: 1fr 1fr;
+    align-items: center; gap: 80px;
+  }
+  .preview-mockup {
+    background: white; border-radius: 20px;
+    border: 1px solid rgba(59,130,246,0.1);
+    box-shadow: 0 24px 64px rgba(59,130,246,0.1);
+    overflow: hidden;
+  }
+  .mockup-bar {
+    background: #F1F5F9; padding: 12px 16px;
+    display: flex; align-items: center; gap: 8px;
+    border-bottom: 1px solid rgba(0,0,0,0.06);
+  }
+  .mockup-dot { width: 10px; height: 10px; border-radius: 50%; }
+  .mockup-content { padding: 24px; }
+  .mockup-row {
+    height: 12px; border-radius: 6px; margin-bottom: 10px;
+    background: linear-gradient(90deg, #EFF6FF 0%, #DBEAFE 100%);
+    animation: shimmer 2.5s ease-in-out infinite;
+  }
+  @keyframes shimmer {
+    0%, 100% { opacity: 0.6; }
+    50% { opacity: 1; }
+  }
+  .mockup-row.short { width: 60%; }
+  .mockup-row.medium { width: 80%; }
+  .mockup-stats {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 20px;
+  }
+  .mockup-stat {
+    padding: 16px; border-radius: 12px;
+    background: var(--blue-pale); text-align: center;
+  }
+  .mockup-stat-num { font-size: 22px; font-weight: 700; color: var(--blue); }
+  .mockup-stat-label { font-size: 11px; color: var(--text-muted); margin-top: 2px; }
+  .preview-list { list-style: none; margin-top: 28px; }
+  .preview-list li {
+    display: flex; align-items: flex-start; gap: 12px;
+    padding: 12px 0; border-bottom: 1px solid var(--border);
+  }
+  .preview-list li:last-child { border-bottom: none; }
+  .check-icon {
+    width: 22px; height: 22px; border-radius: 50%;
+    background: var(--blue); flex-shrink: 0;
+    display: flex; align-items: center; justify-content: center; margin-top: 1px;
+  }
+  .check-icon svg { width: 12px; height: 12px; fill: none; stroke: white; stroke-width: 2.5; }
+  .preview-list li span { font-size: 15px; color: var(--text-secondary); }
+
+  /* ============ CTA SECTION ============ */
+  .cta-section {
+    background: linear-gradient(135deg, var(--blue) 0%, #1D4ED8 100%);
+    padding: 80px 0;
+  }
+  .cta-inner { text-align: center; }
+  .cta-inner h2 {
+    font-size: clamp(30px, 4vw, 48px); font-weight: 700;
+    color: white; letter-spacing: -1.5px; margin-bottom: 16px;
+  }
+  .cta-inner p { font-size: 18px; color: rgba(255,255,255,0.75); margin-bottom: 36px; }
+  .btn-white {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 14px 32px; border-radius: 12px;
+    background: white; color: var(--blue);
+    font-size: 15px; font-weight: 600; text-decoration: none;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.12);
+    transition: transform var(--transition), box-shadow var(--transition);
+    cursor: pointer; border: none;
+  }
+  .btn-white:hover { transform: translateY(-2px); box-shadow: 0 12px 32px rgba(0,0,0,0.16); }
+
+  /* ============ FEATURES PAGE ============ */
+  .features-page-hero {
+    text-align: center; padding: 80px 0 60px;
+  }
+  .alt-section {
+    padding: 70px 0;
+    border-top: 1px solid var(--border);
+  }
+  .alt-inner {
+    display: grid; grid-template-columns: 1fr 1fr;
+    align-items: center; gap: 80px;
+  }
+  .alt-inner.reverse { direction: rtl; }
+  .alt-inner.reverse > * { direction: ltr; }
+  .alt-visual {
+    border-radius: 20px; overflow: hidden;
+    background: linear-gradient(135deg, var(--blue-pale), #DBEAFE);
+    aspect-ratio: 4/3;
+    display: flex; align-items: center; justify-content: center;
+    box-shadow: 0 16px 48px rgba(59,130,246,0.12);
+    border: 1px solid rgba(59,130,246,0.1);
+    position: relative;
+  }
+  .alt-visual-inner {
+    width: 85%; background: white; border-radius: 14px;
+    padding: 20px; box-shadow: 0 8px 32px rgba(0,0,0,0.08);
+  }
+  .alt-text .section-desc { margin-bottom: 28px; }
+  .feature-pill {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 8px 14px; border-radius: 50px;
+    background: var(--blue-pale); border: 1px solid var(--blue-mid);
+    font-size: 13px; color: var(--blue-dark); margin: 4px;
+  }
+  .feature-pill svg { width: 14px; height: 14px; stroke: var(--blue); fill: none; stroke-width: 2; }
+
+  .big-features-grid {
+    display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; margin-top: 48px;
+  }
+  .big-feature-card {
+    background: var(--glass-bg); backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid var(--glass-border);
+    border-radius: var(--radius); padding: 32px;
+    box-shadow: var(--glass-shadow);
+    transition: transform var(--transition), box-shadow var(--transition);
+  }
+  .big-feature-card:hover { transform: translateY(-4px); box-shadow: 0 20px 48px rgba(59,130,246,0.12); }
+  .big-feature-card h3 { font-size: 20px; font-weight: 600; margin: 16px 0 10px; }
+  .big-feature-card p { font-size: 14px; color: var(--text-secondary); line-height: 1.65; }
+
+  /* ============ PRICING PAGE ============ */
+  .pricing-hero { text-align: center; padding: 80px 0 60px; }
+  .pricing-toggle {
+    display: inline-flex; align-items: center; gap: 12px;
+    background: var(--glass-bg); border: 1px solid var(--border);
+    padding: 6px; border-radius: 50px; margin-bottom: 56px;
+    backdrop-filter: blur(12px);
+  }
+  .toggle-opt {
+    padding: 8px 22px; border-radius: 50px; font-size: 14px; font-weight: 500;
+    color: var(--text-secondary); cursor: pointer; transition: all var(--transition);
+    border: none; background: none;
+  }
+  .toggle-opt.active { background: var(--blue); color: white; box-shadow: 0 4px 12px rgba(59,130,246,0.3); }
+  .pricing-badge {
+    display: inline-block; padding: 3px 10px; border-radius: 50px;
+    background: #FEF3C7; color: #92400E;
+    font-size: 11px; font-weight: 600; margin-left: 8px;
+  }
+  .pricing-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+  .pricing-card {
+    background: var(--glass-bg); backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid var(--glass-border);
+    border-radius: var(--radius); padding: 36px 28px;
+    box-shadow: var(--glass-shadow);
+    transition: transform var(--transition), box-shadow var(--transition);
+    position: relative;
+  }
+  .pricing-card:hover { transform: translateY(-4px); box-shadow: 0 20px 48px rgba(59,130,246,0.14); }
+  .pricing-card.featured {
+    background: linear-gradient(180deg, rgba(59,130,246,0.08) 0%, rgba(255,255,255,0.8) 100%);
+    border: 2px solid var(--blue);
+    box-shadow: 0 8px 32px rgba(59,130,246,0.2);
+  }
+  .popular-badge {
+    position: absolute; top: -13px; left: 50%; transform: translateX(-50%);
+    background: var(--blue); color: white;
+    padding: 4px 16px; border-radius: 50px;
+    font-size: 12px; font-weight: 600; white-space: nowrap;
+  }
+  .plan-name { font-size: 14px; font-weight: 600; color: var(--text-muted); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 12px; }
+  .plan-price {
+    display: flex; align-items: baseline; gap: 4px; margin-bottom: 8px;
+  }
+  .plan-price-currency { font-size: 22px; font-weight: 600; color: var(--text-primary); margin-top: 6px; }
+  .plan-price-num { font-size: 52px; font-weight: 700; color: var(--text-primary); letter-spacing: -2px; line-height: 1; }
+  .plan-price-period { font-size: 15px; color: var(--text-muted); }
+  .plan-desc { font-size: 13px; color: var(--text-muted); margin-bottom: 28px; }
+  .plan-divider { height: 1px; background: var(--border); margin: 24px 0; }
+  .plan-features { list-style: none; margin-bottom: 32px; }
+  .plan-features li {
+    display: flex; align-items: center; gap: 10px;
+    font-size: 14px; color: var(--text-secondary); padding: 7px 0;
+  }
+  .plan-features li.dim { color: var(--text-muted); }
+  .plan-check { width: 18px; height: 18px; flex-shrink: 0; }
+  .plan-check svg { width: 18px; height: 18px; stroke: var(--blue); fill: none; stroke-width: 2.5; }
+  .plan-check.dim svg { stroke: var(--border); }
+  .plan-cta {
+    display: block; width: 100%; padding: 12px;
+    border-radius: 10px; font-size: 15px; font-weight: 600;
+    text-align: center; text-decoration: none; cursor: pointer;
+    transition: all var(--transition);
+  }
+  .plan-cta.outline {
+    background: white; color: var(--text-primary);
+    border: 1.5px solid var(--border);
+  }
+  .plan-cta.outline:hover { border-color: var(--blue); color: var(--blue); }
+  .plan-cta.filled {
+    background: var(--blue); color: white; border: none;
+    box-shadow: 0 4px 16px rgba(59,130,246,0.3);
+  }
+  .plan-cta.filled:hover { background: var(--blue-dark); box-shadow: 0 6px 20px rgba(59,130,246,0.4); transform: translateY(-1px); }
+
+  /* ============ CONTACT PAGE ============ */
+  .contact-hero { text-align: center; padding: 80px 0 60px; }
+  .contact-inner {
+    display: grid; grid-template-columns: 1fr 1.5fr; gap: 60px; align-items: start;
+  }
+  .contact-info h3 { font-size: 22px; font-weight: 600; margin-bottom: 12px; }
+  .contact-info p { font-size: 15px; color: var(--text-secondary); line-height: 1.7; margin-bottom: 32px; }
+  .contact-detail {
+    display: flex; align-items: center; gap: 14px; margin-bottom: 20px;
+  }
+  .contact-detail-icon {
+    width: 42px; height: 42px; border-radius: 12px;
+    background: var(--blue-pale); border: 1px solid var(--blue-mid);
+    display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+  }
+  .contact-detail-icon svg { width: 20px; height: 20px; stroke: var(--blue); fill: none; stroke-width: 1.8; }
+  .contact-detail-label { font-size: 12px; color: var(--text-muted); }
+  .contact-detail-val { font-size: 14px; font-weight: 500; color: var(--text-primary); }
+
+  .contact-form-card {
+    background: var(--glass-bg); backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid var(--glass-border);
+    border-radius: 24px; padding: 40px;
+    box-shadow: 0 16px 48px rgba(59,130,246,0.1);
+  }
+  .form-group { margin-bottom: 20px; }
+  .form-group label { display: block; font-size: 13px; font-weight: 500; color: var(--text-secondary); margin-bottom: 8px; }
+  .form-group input, .form-group textarea, .form-group select {
+    width: 100%; padding: 12px 16px;
+    border: 1.5px solid var(--border);
+    border-radius: 10px; font-size: 15px; font-family: inherit;
+    color: var(--text-primary); background: rgba(255,255,255,0.8);
+    transition: border-color var(--transition), box-shadow var(--transition);
+    outline: none;
+  }
+  .form-group input:focus, .form-group textarea:focus {
+    border-color: var(--blue);
+    box-shadow: 0 0 0 4px rgba(59,130,246,0.08);
+  }
+  .form-group textarea { resize: vertical; min-height: 130px; }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .form-submit {
+    width: 100%; padding: 14px; border-radius: 12px;
+    background: var(--blue); color: white;
+    font-size: 15px; font-weight: 600; font-family: inherit;
+    border: none; cursor: pointer;
+    box-shadow: 0 6px 20px rgba(59,130,246,0.3);
+    transition: all var(--transition);
+  }
+  .form-submit:hover { background: var(--blue-dark); transform: translateY(-1px); box-shadow: 0 8px 24px rgba(59,130,246,0.4); }
+  .form-success {
+    display: none; text-align: center; padding: 20px;
+  }
+  .form-success svg { width: 48px; height: 48px; margin-bottom: 12px; stroke: var(--blue); fill: none; stroke-width: 1.5; }
+  .form-success h3 { font-size: 20px; font-weight: 600; margin-bottom: 8px; }
+  .form-success p { color: var(--text-secondary); font-size: 14px; }
+
+  /* ============ FOOTER ============ */
+  footer {
+    background: rgba(248,250,255,0.9);
+    backdrop-filter: blur(12px);
+    border-top: 1px solid var(--border);
+    padding: 56px 0 32px;
+  }
+  .footer-inner {
+    display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 40px; margin-bottom: 48px;
+  }
+  .footer-brand .logo { margin-bottom: 14px; }
+  .footer-brand p { font-size: 14px; color: var(--text-muted); line-height: 1.7; max-width: 240px; }
+  .footer-col h4 { font-size: 13px; font-weight: 600; color: var(--text-primary); margin-bottom: 16px; letter-spacing: 0.3px; }
+  .footer-col ul { list-style: none; }
+  .footer-col ul li { margin-bottom: 10px; }
+  .footer-col ul li a, .footer-col ul li button {
+    font-size: 14px; color: var(--text-muted); text-decoration: none;
+    background: none; border: none; cursor: pointer; padding: 0;
+    transition: color var(--transition);
+  }
+  .footer-col ul li a:hover, .footer-col ul li button:hover { color: var(--blue); }
+  .footer-bottom {
+    display: flex; align-items: center; justify-content: space-between;
+    padding-top: 24px; border-top: 1px solid var(--border);
+  }
+  .footer-copy { font-size: 13px; color: var(--text-muted); }
+  .footer-socials { display: flex; gap: 12px; }
+  .social-icon {
+    width: 34px; height: 34px; border-radius: 9px;
+    background: white; border: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: center;
+    cursor: pointer; text-decoration: none;
+    transition: border-color var(--transition), transform var(--transition), box-shadow var(--transition);
+  }
+  .social-icon:hover { border-color: var(--blue); transform: translateY(-2px); box-shadow: 0 4px 12px rgba(59,130,246,0.15); }
+  .social-icon svg { width: 16px; height: 16px; fill: var(--text-muted); transition: fill var(--transition); }
+  .social-icon:hover svg { fill: var(--blue); }
+
+  /* ============ SCROLL ANIMATIONS ============ */
+  .fade-up {
+    opacity: 0; transform: translateY(24px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+  .fade-up.visible { opacity: 1; transform: translateY(0); }
+
+  /* ============ RESPONSIVE ============ */
+  @media (max-width: 900px) {
+    .hero-inner { grid-template-columns: 1fr; }
+    .hero-visual { display: none; }
+    .features-grid { grid-template-columns: 1fr 1fr; }
+    .preview-inner { grid-template-columns: 1fr; }
+    .alt-inner, .alt-inner.reverse { grid-template-columns: 1fr; direction: ltr; }
+    .big-features-grid { grid-template-columns: 1fr; }
+    .pricing-grid { grid-template-columns: 1fr; max-width: 440px; margin: 0 auto; }
+    .contact-inner { grid-template-columns: 1fr; }
+    .footer-inner { grid-template-columns: 1fr 1fr; }
+    nav { display: none; }
+    .hamburger { display: flex; }
+    .mobile-menu { display: block; }
+    .hero { padding: 60px 0 80px; }
+  }
+  @media (max-width: 600px) {
+    .features-grid { grid-template-columns: 1fr; }
+    .footer-inner { grid-template-columns: 1fr; }
+    .footer-bottom { flex-direction: column; gap: 16px; }
+    .form-row { grid-template-columns: 1fr; }
+    .hero h1 { letter-spacing: -1px; }
+    .hero-stats { flex-wrap: wrap; gap: 24px; }
+    .pricing-toggle { flex-direction: column; border-radius: 16px; }
+    .mockup-stats { grid-template-columns: 1fr; gap: 8px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="page-bg"></div>
+
+<!-- ========== HEADER ========== -->
+<header id="header">
+  <div class="header-inner">
+    <a class="logo" onclick="showPage('home')">
+      <div class="logo-mark">
+        <svg viewBox="0 0 20 20"><path d="M10 2L3 7v6l7 5 7-5V7L10 2z" opacity="0.3"/><path d="M10 2L3 7l7 5 7-5-7-5z"/></svg>
+      </div>
+      Lumina
+    </a>
+    <nav>
+      <button class="nav-link active" id="nav-home" onclick="showPage('home')">Home</button>
+      <button class="nav-link" id="nav-features" onclick="showPage('features')">Features</button>
+      <button class="nav-link" id="nav-pricing" onclick="showPage('pricing')">Pricing</button>
+      <button class="nav-link" id="nav-contact" onclick="showPage('contact')">Contact</button>
+      <button class="nav-cta" onclick="showPage('contact')">Get Started</button>
+    </nav>
+    <button class="hamburger" id="hamburger" onclick="toggleMenu()" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<div class="mobile-menu" id="mobileMenu">
+  <button class="nav-link" onclick="showPage('home'); closeMenu()">Home</button>
+  <button class="nav-link" onclick="showPage('features'); closeMenu()">Features</button>
+  <button class="nav-link" onclick="showPage('pricing'); closeMenu()">Pricing</button>
+  <button class="nav-link" onclick="showPage('contact'); closeMenu()">Contact</button>
+  <button class="nav-cta" onclick="showPage('contact'); closeMenu()">Get Started →</button>
+</div>
+
+<!-- ========== HOME PAGE ========== -->
+<div class="page active" id="page-home">
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="container">
+      <div class="hero-inner">
+        <div class="hero-content">
+          <div class="hero-badge">
+            <div class="hero-badge-dot"></div>
+            Now in public beta — join 12,000+ teams
+          </div>
+          <h1>Operate at the<br><span class="accent">speed of light.</span></h1>
+          <p class="hero-desc">Lumina unifies your workflows, data, and teams into one intelligent platform. Build faster, ship confidently, and scale without limits.</p>
+          <div class="hero-actions">
+            <button class="btn-primary" onclick="showPage('contact')">
+              Start free trial
+              <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 10h12M10 4l6 6-6 6"/></svg>
+            </button>
+            <button class="btn-secondary" onclick="showPage('features')">
+              Explore features
+            </button>
+          </div>
+          <div class="hero-stats">
+            <div class="stat-item">
+              <div class="stat-num">99.9%</div>
+              <div class="stat-label">Uptime SLA</div>
+            </div>
+            <div class="stat-item">
+              <div class="stat-num">3.2ms</div>
+              <div class="stat-label">Avg. response</div>
+            </div>
+            <div class="stat-item">
+              <div class="stat-num">140+</div>
+              <div class="stat-label">Integrations</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Hero Visual -->
+        <div class="hero-visual">
+          <div class="orbit-container">
+            <div class="orbit-ring"></div>
+
+            <!-- Orbiting icons -->
+            <div class="orbit-dot" style="animation-delay:0s;">
+              <svg viewBox="0 0 24 24" fill="none" stroke="#3B82F6" stroke-width="1.8"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+            </div>
+            <div class="orbit-dot" style="animation-delay:-3s;">
+              <svg viewBox="0 0 24 24" fill="none" stroke="#3B82F6" stroke-width="1.8"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+            </div>
+            <div class="orbit-dot" style="animation-delay:-6s;">
+              <svg viewBox="0 0 24 24" fill="none" stroke="#3B82F6" stroke-width="1.8"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.22 4.22l2.12 2.12M17.66 17.66l2.12 2.12M2 12h3M19 12h3M4.22 19.78l2.12-2.12M17.66 6.34l2.12-2.12"/></svg>
+            </div>
+            <div class="orbit-dot" style="animation-delay:-9s;">
+              <svg viewBox="0 0 24 24" fill="none" stroke="#3B82F6" stroke-width="1.8"><path d="M20 7H4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2z"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
+            </div>
+
+            <!-- Center rotating images -->
+            <div class="orbit-center">
+              <div class="orbit-images" id="orbitImages">
+                <div class="orbit-img visible" id="img0">
+                  <div class="orbit-img-icon" style="background:linear-gradient(135deg,#EFF6FF,#BFDBFE);">
+                    <svg viewBox="0 0 32 32" fill="none" stroke="#3B82F6" stroke-width="1.8"><path d="M16 4L4 10v12l12 6 12-6V10L16 4z"/><path d="M16 4v18M4 10l12 6 12-6"/></svg>
+                  </div>
+                  <div class="orbit-img-label">3D Analytics</div>
+                  <div class="orbit-img-sub">Real-time insights</div>
+                </div>
+                <div class="orbit-img" id="img1">
+                  <div class="orbit-img-icon" style="background:linear-gradient(135deg,#F0FDF4,#BBF7D0);">
+                    <svg viewBox="0 0 32 32" fill="none" stroke="#22C55E" stroke-width="1.8"><path d="M28 16H4M16 4l12 12-12 12"/></svg>
+                  </div>
+                  <div class="orbit-img-label">Instant Deploy</div>
+                  <div class="orbit-img-sub">Ship in seconds</div>
+                </div>
+                <div class="orbit-img" id="img2">
+                  <div class="orbit-img-icon" style="background:linear-gradient(135deg,#FFF7ED,#FED7AA);">
+                    <svg viewBox="0 0 32 32" fill="none" stroke="#F97316" stroke-width="1.8"><circle cx="16" cy="16" r="12"/><path d="M16 8v8l6 3"/></svg>
+                  </div>
+                  <div class="orbit-img-label">Auto-Scheduling</div>
+                  <div class="orbit-img-sub">Smart workflows</div>
+                </div>
+                <div class="orbit-img" id="img3">
+                  <div class="orbit-img-icon" style="background:linear-gradient(135deg,#FAF5FF,#E9D5FF);">
+                    <svg viewBox="0 0 32 32" fill="none" stroke="#A855F7" stroke-width="1.8"><path d="M12 22c0-4.4 3.6-8 8-8M4 16C4 9.4 9.4 4 16 4s12 5.4 12 12-5.4 12-12 12"/><circle cx="20" cy="20" r="2"/></svg>
+                  </div>
+                  <div class="orbit-img-label">AI Predictions</div>
+                  <div class="orbit-img-sub">Predictive models</div>
+                </div>
+                <div class="orbit-img" id="img4">
+                  <div class="orbit-img-icon" style="background:linear-gradient(135deg,#FFF1F2,#FFE4E6);">
+                    <svg viewBox="0 0 32 32" fill="none" stroke="#F43F5E" stroke-width="1.8"><path d="M20 4H8a2 2 0 0 0-2 2v20l10-4 10 4V6a2 2 0 0 0-2-2z"/></svg>
+                  </div>
+                  <div class="orbit-img-label">Smart Reports</div>
+                  <div class="orbit-img-sub">Auto-generated</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Features -->
+  <section class="features-section">
+    <div class="container">
+      <div class="section-head centered fade-up">
+        <div class="section-eyebrow">Why Lumina</div>
+        <h2 class="section-title">Everything you need to<br>move faster</h2>
+        <p class="section-desc">Purpose-built tools that work together, so your team can focus on building — not managing infrastructure.</p>
+      </div>
+      <div class="features-grid">
+        <div class="feature-card fade-up" style="transition-delay:0.05s">
+          <div class="feature-icon">
+            <svg viewBox="0 0 24 24"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+          </div>
+          <h3>Lightning Performance</h3>
+          <p>Sub-millisecond response times across a globally distributed network. Your data, close to every user.</p>
+        </div>
+        <div class="feature-card fade-up" style="transition-delay:0.1s">
+          <div class="feature-icon">
+            <svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          </div>
+          <h3>Enterprise Security</h3>
+          <p>SOC 2 Type II certified, end-to-end encryption, role-based access, and full audit trails built in.</p>
+        </div>
+        <div class="feature-card fade-up" style="transition-delay:0.15s">
+          <div class="feature-icon">
+            <svg viewBox="0 0 24 24"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><path d="M7.5 4.21l4.5 2.6 4.5-2.6M7.5 19.79V14.6L3 12M21 12l-4.5 2.6v5.19M3.27 6.96L12 12.01l8.73-5.05M12 22.08V12"/></svg>
+          </div>
+          <h3>140+ Integrations</h3>
+          <p>Connect to your entire stack — Slack, GitHub, Salesforce, Stripe, and every tool your team depends on.</p>
+        </div>
+        <div class="feature-card fade-up" style="transition-delay:0.2s">
+          <div class="feature-icon">
+            <svg viewBox="0 0 24 24"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+          </div>
+          <h3>Live Collaboration</h3>
+          <p>Work alongside your team in real time. Shared workspaces, inline comments, and instant presence indicators.</p>
+        </div>
+        <div class="feature-card fade-up" style="transition-delay:0.25s">
+          <div class="feature-icon">
+            <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+          </div>
+          <h3>Smart Automation</h3>
+          <p>Automate repetitive tasks with no-code workflows. Build pipelines that trigger on any event — automatically.</p>
+        </div>
+        <div class="feature-card fade-up" style="transition-delay:0.3s">
+          <div class="feature-icon">
+            <svg viewBox="0 0 24 24"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+          </div>
+          <h3>Advanced Analytics</h3>
+          <p>Dashboards that surface the metrics that matter. Real-time charts, custom reports, and AI-driven insights.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Preview Section -->
+  <section class="preview-section">
+    <div class="container">
+      <div class="preview-inner">
+        <div class="preview-mockup fade-up">
+          <div class="mockup-bar">
+            <div class="mockup-dot" style="background:#FF5F56"></div>
+            <div class="mockup-dot" style="background:#FFBD2E"></div>
+            <div class="mockup-dot" style="background:#27C93F"></div>
+          </div>
+          <div class="mockup-content">
+            <div class="mockup-row" style="width:45%;height:8px;margin-bottom:16px;"></div>
+            <div class="mockup-row" style="height:8px;"></div>
+            <div class="mockup-row medium" style="height:8px;"></div>
+            <div class="mockup-row short" style="height:8px;"></div>
+            <div class="mockup-stats">
+              <div class="mockup-stat">
+                <div class="mockup-stat-num">98%</div>
+                <div class="mockup-stat-label">Delivery rate</div>
+              </div>
+              <div class="mockup-stat">
+                <div class="mockup-stat-num">4.1k</div>
+                <div class="mockup-stat-label">Active users</div>
+              </div>
+              <div class="mockup-stat">
+                <div class="mockup-stat-num">$2.3M</div>
+                <div class="mockup-stat-label">Tracked value</div>
+              </div>
+            </div>
+            <div style="margin-top:20px">
+              <div class="mockup-row" style="height:6px;"></div>
+              <div class="mockup-row medium" style="height:6px;"></div>
+              <div class="mockup-row short" style="height:6px;"></div>
+            </div>
+          </div>
+        </div>
+        <div class="fade-up" style="transition-delay:0.1s">
+          <div class="section-eyebrow">The Platform</div>
+          <h2 class="section-title">One dashboard, total clarity</h2>
+          <p class="section-desc">Stop switching between tools. Lumina brings all your data, people, and workflows into a unified view that actually makes sense.</p>
+          <ul class="preview-list">
+            <li>
+              <div class="check-icon"><svg viewBox="0 0 14 14"><polyline points="2,7 6,11 12,3"/></svg></div>
+              <span>Unified inbox across all connected channels</span>
+            </li>
+            <li>
+              <div class="check-icon"><svg viewBox="0 0 14 14"><polyline points="2,7 6,11 12,3"/></svg></div>
+              <span>Custom dashboards with drag-and-drop widgets</span>
+            </li>
+            <li>
+              <div class="check-icon"><svg viewBox="0 0 14 14"><polyline points="2,7 6,11 12,3"/></svg></div>
+              <span>Automatic anomaly detection and alerting</span>
+            </li>
+            <li>
+              <div class="check-icon"><svg viewBox="0 0 14 14"><polyline points="2,7 6,11 12,3"/></svg></div>
+              <span>One-click export to PDF, CSV, or Notion</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="cta-section">
+    <div class="container">
+      <div class="cta-inner">
+        <h2>Start building today.<br>Free for 14 days.</h2>
+        <p>No credit card required. Set up in under 5 minutes.</p>
+        <button class="btn-white" onclick="showPage('contact')">
+          Start your free trial →
+        </button>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ========== FEATURES PAGE ========== -->
+<div class="page" id="page-features">
+  <section class="features-page-hero">
+    <div class="container">
+      <div class="section-eyebrow">Platform Features</div>
+      <h1 class="section-title">Built for teams that<br>demand more</h1>
+      <p class="section-desc" style="margin:0 auto;">Every feature in Lumina is designed to reduce friction and amplify output — so your team ships faster without sacrificing quality.</p>
+    </div>
+  </section>
+
+  <!-- Alt section 1 -->
+  <section class="alt-section">
+    <div class="container">
+      <div class="alt-inner fade-up">
+        <div class="alt-visual">
+          <div class="alt-visual-inner">
+            <div style="display:flex;align-items:center;gap:8px;margin-bottom:14px">
+              <div style="width:8px;height:8px;border-radius:50%;background:#22C55E"></div>
+              <span style="font-size:12px;color:#94A3B8;font-weight:500">Live pipeline</span>
+            </div>
+            <div style="background:#F8FAFF;border-radius:8px;padding:12px;margin-bottom:10px">
+              <div style="font-size:11px;color:#3B82F6;font-weight:600;margin-bottom:4px">BUILD</div>
+              <div style="height:6px;background:#BFDBFE;border-radius:3px;width:90%"></div>
+            </div>
+            <div style="background:#F8FAFF;border-radius:8px;padding:12px;margin-bottom:10px">
+              <div style="font-size:11px;color:#F97316;font-weight:600;margin-bottom:4px">TEST</div>
+              <div style="height:6px;background:#FED7AA;border-radius:3px;width:70%;position:relative">
+                <div style="position:absolute;right:0;top:-4px;width:14px;height:14px;background:#F97316;border-radius:50%;"></div>
+              </div>
+            </div>
+            <div style="background:#F8FAFF;border-radius:8px;padding:12px">
+              <div style="font-size:11px;color:#94A3B8;font-weight:600;margin-bottom:4px">DEPLOY</div>
+              <div style="height:6px;background:#E2E8F0;border-radius:3px;width:0%"></div>
+            </div>
+          </div>
+        </div>
+        <div class="alt-text">
+          <div class="section-eyebrow">CI/CD Integration</div>
+          <h2 class="section-title">Ship without fear</h2>
+          <p class="section-desc">Deploy with confidence using visual pipelines, automated testing gates, and one-click rollbacks. Never push a breaking change to production again.</p>
+          <div style="margin-top:20px">
+            <span class="feature-pill">
+              <svg viewBox="0 0 14 14"><polyline points="2,7 6,11 12,3" stroke-width="2.5"/></svg>
+              Auto-rollback
+            </span>
+            <span class="feature-pill">
+              <svg viewBox="0 0 14 14"><polyline points="2,7 6,11 12,3" stroke-width="2.5"/></svg>
+              Canary deploys
+            </span>
+            <span class="feature-pill">
+              <svg viewBox="0 0 14 14"><polyline points="2,7 6,11 12,3" stroke-width="2.5"/></svg>
+              Feature flags
+            </span>
+            <span class="feature-pill">
+              <svg viewBox="0 0 14 14"><polyline points="2,7 6,11 12,3" stroke-width="2.5"/></svg>
+              Slack alerts
+            </span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Alt section 2 -->
+  <section class="alt-section" style="background:var(--off-white)">
+    <div class="container">
+      <div class="alt-inner reverse fade-up">
+        <div class="alt-text">
+          <div class="section-eyebrow">Observability</div>
+          <h2 class="section-title">See everything,<br>miss nothing</h2>
+          <p class="section-desc">Full-stack observability with distributed tracing, log aggregation, and AI-assisted root cause analysis. Find the needle in the haystack instantly.</p>
+          <div style="margin-top:20px">
+            <span class="feature-pill"><svg viewBox="0 0 14 14"><polyline points="2,7 6,11 12,3" stroke-width="2.5"/></svg>Distributed tracing</span>
+            <span class="feature-pill"><svg viewBox="0 0 14 14"><polyline points="2,7 6,11 12,3" stroke-width="2.5"/></svg>Error replay</span>
+            <span class="feature-pill"><svg viewBox="0 0 14 14"><polyline points="2,7 6,11 12,3" stroke-width="2.5"/></svg>Log search</span>
+          </div>
+        </div>
+        <div class="alt-visual">
+          <div class="alt-visual-inner">
+            <div style="font-size:11px;color:#94A3B8;margin-bottom:10px;font-weight:500">Response time (ms)</div>
+            <div style="display:flex;align-items:flex-end;gap:6px;height:80px;margin-bottom:8px">
+              <div style="flex:1;background:#BFDBFE;border-radius:4px 4px 0 0;height:40%"></div>
+              <div style="flex:1;background:#3B82F6;border-radius:4px 4px 0 0;height:70%"></div>
+              <div style="flex:1;background:#BFDBFE;border-radius:4px 4px 0 0;height:55%"></div>
+              <div style="flex:1;background:#BFDBFE;border-radius:4px 4px 0 0;height:45%"></div>
+              <div style="flex:1;background:#3B82F6;border-radius:4px 4px 0 0;height:90%"></div>
+              <div style="flex:1;background:#BFDBFE;border-radius:4px 4px 0 0;height:35%"></div>
+              <div style="flex:1;background:#BFDBFE;border-radius:4px 4px 0 0;height:60%"></div>
+            </div>
+            <div style="display:flex;justify-content:space-between">
+              <span style="font-size:10px;color:#94A3B8">Mon</span>
+              <span style="font-size:10px;color:#94A3B8">Fri</span>
+            </div>
+            <div style="margin-top:14px;padding:10px;background:#EFF6FF;border-radius:8px;font-size:12px;color:#1D4ED8">
+              ⚡ Avg. 3.2ms — 18% faster than last week
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Feature grid -->
+  <section style="padding:80px 0">
+    <div class="container">
+      <div class="section-head centered fade-up">
+        <div class="section-eyebrow">Core Capabilities</div>
+        <h2 class="section-title">Power under the hood</h2>
+      </div>
+      <div class="big-features-grid">
+        <div class="big-feature-card fade-up">
+          <div class="feature-icon">
+            <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.22 4.22l2.12 2.12M17.66 17.66l2.12 2.12M2 12h3M19 12h3"/></svg>
+          </div>
+          <h3>AI-Powered Insights</h3>
+          <p>Lumina's built-in AI surfaces patterns and anomalies across your entire data set — before they become problems. Natural language queries let anyone explore data without SQL.</p>
+        </div>
+        <div class="big-feature-card fade-up" style="transition-delay:0.08s">
+          <div class="feature-icon">
+            <svg viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+          </div>
+          <h3>Multi-Region Infrastructure</h3>
+          <p>Deploy to 18 global regions with automatic geo-routing. Your users always hit the nearest edge node, keeping latency below 5ms anywhere in the world.</p>
+        </div>
+        <div class="big-feature-card fade-up" style="transition-delay:0.12s">
+          <div class="feature-icon">
+            <svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          </div>
+          <h3>Team Permissions & SSO</h3>
+          <p>Granular role-based access with SAML 2.0 SSO, SCIM provisioning, and two-factor authentication. Compliance-ready from day one, no extra work required.</p>
+        </div>
+        <div class="big-feature-card fade-up" style="transition-delay:0.16s">
+          <div class="feature-icon">
+            <svg viewBox="0 0 24 24"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+          </div>
+          <h3>Real-Time Event Streaming</h3>
+          <p>Process millions of events per second with guaranteed delivery. Trigger workflows, sync data, and react to your systems in true real time using webhooks or WebSockets.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta-section">
+    <div class="container">
+      <div class="cta-inner">
+        <h2>Ready to see it in action?</h2>
+        <p>Schedule a 20-minute demo with our team — we'll walk through your exact use case.</p>
+        <button class="btn-white" onclick="showPage('contact')">Book a demo →</button>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ========== PRICING PAGE ========== -->
+<div class="page" id="page-pricing">
+  <section class="pricing-hero">
+    <div class="container">
+      <div class="section-eyebrow">Pricing</div>
+      <h1 class="section-title">Simple, transparent pricing</h1>
+      <p class="section-desc" style="margin:0 auto 36px;">Start free, scale as you grow. No hidden fees. No per-seat surprises.</p>
+
+      <div style="display:flex;justify-content:center;margin-bottom:56px">
+        <div class="pricing-toggle">
+          <button class="toggle-opt active" id="toggle-monthly" onclick="setToggle('monthly')">Monthly</button>
+          <button class="toggle-opt" id="toggle-yearly" onclick="setToggle('yearly')">
+            Yearly <span class="pricing-badge">–20%</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="pricing-grid">
+        <!-- Basic -->
+        <div class="pricing-card fade-up">
+          <div class="plan-name">Basic</div>
+          <div class="plan-price">
+            <span class="plan-price-currency">$</span>
+            <span class="plan-price-num" id="price-basic">29</span>
+            <span class="plan-price-period">/ mo</span>
+          </div>
+          <p class="plan-desc">Perfect for individuals and small projects getting started.</p>
+          <div class="plan-divider"></div>
+          <ul class="plan-features">
+            <li><span class="plan-check"><svg viewBox="0 0 18 18"><polyline points="3,9 7,13 15,5"/></svg></span>Up to 3 projects</li>
+            <li><span class="plan-check"><svg viewBox="0 0 18 18"><polyline points="3,9 7,13 15,5"/></svg></span>5 team members</li>
+            <li><span class="plan-check"><svg viewBox="0 0 18 18"><polyline points="3,9 7,13 15,5"/></svg></span>10 GB storage</li>
+            <li><span class="plan-check"><svg viewBox="0 0 18 18"><polyline points="3,9 7,13 15,5"/></svg></span>Basic analytics</li>
+            <li><span class="plan-check"><svg viewBox="0 0 18 18"><polyline points="3,9 7,13 15,5"/></svg></span>Email support</li>
+            <li class="dim"><span class="plan-check dim"><svg viewBox="0 0 18 18"><polyline points="3,9 7,13 15,5"/></svg></span>Custom domains</li>
+            <li class="dim"><span class="plan-check dim"><svg viewBox="0 0 18 18"><polyline points="3,9 7,13 15,5"/></svg></span>AI insights</li>
+          </ul>
+          <button class="plan-cta outline" onclick="showPage('contact')">Start free trial</button>
+        </div>
+
+        <!-- Pro -->
+        <div class="pricing-card featured fade-up" style="transition-delay:0.1s">
+          <div class="popular-badge">Most popular</div>
+          <div class="plan-name">Pro</div>
+          <div class="plan-price">
+            <span class="plan-price-currency">$</span>
+            <span class="plan-price-num" id="price-pro">79</span>
+            <span class="plan-price-period">/ mo</span>
+          </div>
+          <p class="plan-desc">For growing teams that need more power and flexibility.</p>
+          <div class="plan-divider"></div>
+          <ul class="plan-features">
+            <li><span class="plan-check"><svg viewBox="0 0 18 18"><polyline points="3,9 7,13 15,5"/></svg></span>Unlimited projects</li>
+            <li><span class="plan-check"><svg viewBox="0 0 18 18"><polyline points="3,9 7,13 15,5"/></svg></span>25 team members</li>
+            <li><span class="plan-check"><svg viewBox="0 0 18 18"><polyline points="3,9 7,13 15,5"/></svg></span>100 GB storage</li>
+            <li><span class="plan-check"><svg viewBox="0 0 18 18"><polyline points="3,9 7,13 15,5"/></svg></span>Advanced analytics</li>
+            <li><span class="plan-check"><svg viewBox="0 0 18 18"><polyline points="3,9 7,13 15,5"/></svg></span>Priority support</li>
+            <li><span class="plan-check"><svg viewBox="0 0 18 18"><polyline points="3,9 7,13 15,5"/></svg></span>Custom domains</li>
+            <li><span class="plan-check"><svg viewBox="0 0 18 18"><polyline points="3,9 7,13 15,5"/></svg></span>AI insights</li>
+          </ul>
+          <button class="plan-cta filled" onclick="showPage('contact')">Start free trial</button>
+        </div>
+
+        <!-- Enterprise -->
+        <div class="pricing-card fade-up" style="transition-delay:0.2s">
+          <div class="plan-name">Enterprise</div>
+          <div class="plan-price">
+            <span class="plan-price-currency"></span>
+            <span class="plan-price-num" style="font-size:38px;" id="price-ent">Custom</span>
+          </div>
+          <p class="plan-desc">Full-featured deployment for large organizations and complex needs.</p>
+          <div class="plan-divider"></div>
+          <ul class="plan-features">
+            <li><span class="plan-check"><svg viewBox="0 0 18 18"><polyline points="3,9 7,13 15,5"/></svg></span>Everything in Pro</li>
+            <li><span class="plan-check"><svg viewBox="0 0 18 18"><polyline points="3,9 7,13 15,5"/></svg></span>Unlimited team members</li>
+            <li><span class="plan-check"><svg viewBox="0 0 18 18"><polyline points="3,9 7,13 15,5"/></svg></span>Unlimited storage</li>
+            <li><span class="plan-check"><svg viewBox="0 0 18 18"><polyline points="3,9 7,13 15,5"/></svg></span>SSO & SAML</li>
+            <li><span class="plan-check"><svg viewBox="0 0 18 18"><polyline points="3,9 7,13 15,5"/></svg></span>Dedicated CSM</li>
+            <li><span class="plan-check"><svg viewBox="0 0 18 18"><polyline points="3,9 7,13 15,5"/></svg></span>On-prem deployment</li>
+            <li><span class="plan-check"><svg viewBox="0 0 18 18"><polyline points="3,9 7,13 15,5"/></svg></span>SLA guarantee</li>
+          </ul>
+          <button class="plan-cta outline" onclick="showPage('contact')">Contact sales</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ hint -->
+  <section style="padding:60px 0;background:var(--off-white)">
+    <div class="container">
+      <div class="section-head centered fade-up">
+        <div class="section-eyebrow">Questions</div>
+        <h2 class="section-title">Frequently asked</h2>
+      </div>
+      <div style="max-width:680px;margin:0 auto">
+        <div class="feature-card fade-up" style="margin-bottom:16px">
+          <h3 style="font-size:16px;margin-bottom:8px">Can I change plans later?</h3>
+          <p>Absolutely. You can upgrade, downgrade, or cancel at any time from your account settings. Changes take effect on the next billing cycle.</p>
+        </div>
+        <div class="feature-card fade-up" style="margin-bottom:16px;transition-delay:0.08s">
+          <h3 style="font-size:16px;margin-bottom:8px">Is the free trial really free?</h3>
+          <p>Yes. No credit card required for the 14-day trial. You get full access to every Pro feature so you can evaluate Lumina thoroughly before committing.</p>
+        </div>
+        <div class="feature-card fade-up" style="transition-delay:0.16s">
+          <h3 style="font-size:16px;margin-bottom:8px">What happens to my data if I cancel?</h3>
+          <p>Your data remains accessible for 30 days after cancellation. You can export everything in JSON, CSV, or our portable archive format at any time.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ========== CONTACT PAGE ========== -->
+<div class="page" id="page-contact">
+  <section class="contact-hero">
+    <div class="container">
+      <div class="section-eyebrow">Get in touch</div>
+      <h1 class="section-title">Start your project</h1>
+      <p class="section-desc" style="margin:0 auto">Tell us about what you're building. We typically respond within one business day.</p>
+    </div>
+  </section>
+
+  <section style="padding:0 0 100px">
+    <div class="container">
+      <div class="contact-inner">
+        <!-- Info side -->
+        <div class="fade-up">
+          <div class="contact-info">
+            <h3>Let's talk</h3>
+            <p>Whether you're exploring a free trial, evaluating for your enterprise, or just have a question — we're here to help you make the right call.</p>
+
+            <div class="contact-detail">
+              <div class="contact-detail-icon">
+                <svg viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+              </div>
+              <div>
+                <div class="contact-detail-label">Email us</div>
+                <div class="contact-detail-val">hello@lumina.io</div>
+              </div>
+            </div>
+            <div class="contact-detail">
+              <div class="contact-detail-icon">
+                <svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+              </div>
+              <div>
+                <div class="contact-detail-label">Call us</div>
+                <div class="contact-detail-val">+1 (888) 546-2621</div>
+              </div>
+            </div>
+            <div class="contact-detail">
+              <div class="contact-detail-icon">
+                <svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+              </div>
+              <div>
+                <div class="contact-detail-label">Headquarters</div>
+                <div class="contact-detail-val">San Francisco, CA</div>
+              </div>
+            </div>
+          </div>
+
+          <div style="margin-top:40px;padding:24px;background:var(--blue-pale);border:1px solid var(--blue-mid);border-radius:16px">
+            <div style="font-size:14px;font-weight:600;color:var(--blue-dark);margin-bottom:8px">🚀 Book a live demo</div>
+            <p style="font-size:13px;color:var(--text-secondary);margin-bottom:16px">See Lumina in action with a personalized 20-minute walkthrough tailored to your use case.</p>
+            <button class="btn-primary" style="font-size:13px;padding:10px 20px;" onclick="document.getElementById('contactTopic').value='Book a Demo'">Schedule demo →</button>
+          </div>
+        </div>
+
+        <!-- Form side -->
+        <div class="contact-form-card fade-up" style="transition-delay:0.1s">
+          <div id="contactForm">
+            <h3 style="font-size:20px;font-weight:600;margin-bottom:24px">Send us a message</h3>
+            <div class="form-row">
+              <div class="form-group">
+                <label>First name</label>
+                <input type="text" placeholder="Alex" id="contactFirst">
+              </div>
+              <div class="form-group">
+                <label>Last name</label>
+                <input type="text" placeholder="Rivera" id="contactLast">
+              </div>
+            </div>
+            <div class="form-group">
+              <label>Work email</label>
+              <input type="email" placeholder="alex@company.com" id="contactEmail">
+            </div>
+            <div class="form-group">
+              <label>Company</label>
+              <input type="text" placeholder="Acme Corp" id="contactCompany">
+            </div>
+            <div class="form-group">
+              <label>Topic</label>
+              <select id="contactTopic" style="appearance:none;background-image:url('data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22%2394A3B8%22 stroke-width=%222%22><polyline points=%226 9 12 15 18 9%22/></svg>');background-repeat:no-repeat;background-position:right 12px center;background-size:18px;cursor:pointer;">
+                <option value="">Select a topic...</option>
+                <option>General inquiry</option>
+                <option>Book a Demo</option>
+                <option>Sales & pricing</option>
+                <option>Technical support</option>
+                <option>Partnership</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>Message</label>
+              <textarea placeholder="Tell us what you're building and how we can help..." id="contactMessage"></textarea>
+            </div>
+            <button class="form-submit" onclick="submitForm()">Send message →</button>
+          </div>
+          <div class="form-success" id="formSuccess">
+            <svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="20"/><polyline points="14,24 21,31 34,17" stroke-width="2.5"/></svg>
+            <h3>Message sent!</h3>
+            <p>Thanks for reaching out. A member of our team will be in touch within one business day.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ========== FOOTER ========== -->
+<footer>
+  <div class="container">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <div class="logo" style="cursor:pointer;display:inline-flex;margin-bottom:12px" onclick="showPage('home')">
+          <div class="logo-mark" style="margin-right:10px">
+            <svg viewBox="0 0 20 20" fill="white"><path d="M10 2L3 7v6l7 5 7-5V7L10 2z" opacity="0.3"/><path d="M10 2L3 7l7 5 7-5-7-5z"/></svg>
+          </div>
+          <span>Lumina</span>
+        </div>
+        <p>The intelligent platform for teams that build fast and operate at scale.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Product</h4>
+        <ul>
+          <li><button onclick="showPage('features')">Features</button></li>
+          <li><button onclick="showPage('pricing')">Pricing</button></li>
+          <li><a href="#">Changelog</a></li>
+          <li><a href="#">Roadmap</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Company</h4>
+        <ul>
+          <li><a href="#">About</a></li>
+          <li><a href="#">Blog</a></li>
+          <li><a href="#">Careers</a></li>
+          <li><button onclick="showPage('contact')">Contact</button></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Legal</h4>
+        <ul>
+          <li><a href="#">Privacy</a></li>
+          <li><a href="#">Terms</a></li>
+          <li><a href="#">Security</a></li>
+          <li><a href="#">Status</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="footer-copy">© 2026 Lumina Technologies, Inc. All rights reserved.</div>
+      <div class="footer-socials">
+        <a class="social-icon" href="#" aria-label="Twitter/X">
+          <svg viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.744l7.73-8.835L1.254 2.25H8.08l4.253 5.622zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+        </a>
+        <a class="social-icon" href="#" aria-label="GitHub">
+          <svg viewBox="0 0 24 24"><path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.59 9.59 0 0 1 2.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.02 10.02 0 0 0 22 12.017C22 6.484 17.522 2 12 2z"/></svg>
+        </a>
+        <a class="social-icon" href="#" aria-label="LinkedIn">
+          <svg viewBox="0 0 24 24"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6zM2 9h4v12H2z"/><circle cx="4" cy="4" r="2"/></svg>
+        </a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // ============ NAVIGATION ============
+  function showPage(id) {
+    document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+    document.querySelectorAll('.nav-link').forEach(l => l.classList.remove('active'));
+    document.getElementById('page-' + id).classList.add('active');
+    const navEl = document.getElementById('nav-' + id);
+    if (navEl) navEl.classList.add('active');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+    setTimeout(observeAnimations, 100);
+  }
+
+  function toggleMenu() {
+    const h = document.getElementById('hamburger');
+    const m = document.getElementById('mobileMenu');
+    h.classList.toggle('open');
+    m.classList.toggle('open');
+  }
+
+  function closeMenu() {
+    document.getElementById('hamburger').classList.remove('open');
+    document.getElementById('mobileMenu').classList.remove('open');
+  }
+
+  // ============ SCROLL HEADER ============
+  window.addEventListener('scroll', () => {
+    document.getElementById('header').classList.toggle('scrolled', window.scrollY > 20);
+  });
+
+  // ============ SCROLL ANIMATIONS ============
+  function observeAnimations() {
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) { e.target.classList.add('visible'); observer.unobserve(e.target); }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+    document.querySelectorAll('.fade-up:not(.visible)').forEach(el => observer.observe(el));
+  }
+  observeAnimations();
+
+  // ============ ORBIT IMAGE ROTATOR ============
+  let currentImg = 0;
+  const totalImgs = 5;
+  function rotateImages() {
+    const imgs = document.querySelectorAll('.orbit-img');
+    imgs[currentImg].classList.remove('visible');
+    currentImg = (currentImg + 1) % totalImgs;
+    imgs[currentImg].classList.add('visible');
+  }
+  setInterval(rotateImages, 2800);
+
+  // ============ PRICING TOGGLE ============
+  let pricingMode = 'monthly';
+  const prices = {
+    monthly: { basic: 29, pro: 79 },
+    yearly:  { basic: 23, pro: 63 }
+  };
+  function setToggle(mode) {
+    pricingMode = mode;
+    document.getElementById('toggle-monthly').classList.toggle('active', mode === 'monthly');
+    document.getElementById('toggle-yearly').classList.toggle('active', mode === 'yearly');
+    document.getElementById('price-basic').textContent = prices[mode].basic;
+    document.getElementById('price-pro').textContent = prices[mode].pro;
+  }
+
+  // ============ CONTACT FORM ============
+  function submitForm() {
+    const first = document.getElementById('contactFirst').value.trim();
+    const email = document.getElementById('contactEmail').value.trim();
+    const msg = document.getElementById('contactMessage').value.trim();
+    if (!first || !email || !msg) {
+      alert('Please fill in your name, email, and message.');
+      return;
+    }
+    document.getElementById('contactForm').style.display = 'none';
+    const s = document.getElementById('formSuccess');
+    s.style.display = 'block';
+  }
+</script>
+</body>
+</html>
